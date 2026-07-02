@@ -21,6 +21,7 @@ public class EnemyStats : MonoBehaviour
     public void ClickDamage()
     {
         ApplyDamage(player._damage);
+        SEManager.Instance.PlaySE(0);
     }
 
     public void AutoDamage(int damage)
