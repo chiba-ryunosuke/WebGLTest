@@ -20,7 +20,7 @@ public class PlayerDamageUpgrade : MonoBehaviour
         if (moneyStats.UseMoney(upgradeCost))
         {
             playerStats._damage += increaseDamage;
-            upgradeCost = Mathf.FloorToInt(upgradeCost * 1.5f);
+            upgradeCost = Mathf.FloorToInt(upgradeCost * 1.3f);
             Debug.Log("ダメージアップ！");
         }
         else
