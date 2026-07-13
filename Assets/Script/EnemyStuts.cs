@@ -8,6 +8,19 @@ public class EnemyStats : MonoBehaviour
     [SerializeField]
     private StageManager stageManager;
 
+    [SerializeField]
+    private float criticalRate = 10f;
+
+    public float CriticalRate => criticalRate;
+
+    public void AddCriticalRate(float amount)
+    {
+        criticalRate += amount;
+
+        // 最大100%までにする場合
+        criticalRate = Mathf.Clamp(criticalRate, 0f, 100f);
+    }
+
     public int _hp;
     public int _maxHp;
     public int Hp => _hp;
@@ -20,8 +33,22 @@ public class EnemyStats : MonoBehaviour
 
     public void ClickDamage()
     {
-        ApplyDamage(player._damage);
-        SEManager.Instance.PlaySE(0);
+        int damage = player._damage;
+
+        // クリティカル判定
+        if (Random.Range(0f, 100f) < criticalRate)
+        {
+            damage *= 2;
+            Debug.Log("Critical!");
+
+            SEManager.Instance.PlaySE(1); // クリティカルSE
+        }
+        else
+        {
+            SEManager.Instance.PlaySE(0); // 通常SE
+        }
+
+        ApplyDamage(damage);
     }
 
     public void AutoDamage(int damage)
